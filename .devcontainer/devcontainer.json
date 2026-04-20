@@ -30,7 +30,6 @@
   "customizations": {
     "vscode": {
       "extensions": [
-
         // General extensions
         "GitHub.copilot",
         "GitHub.copilot-labs",
@@ -38,7 +37,9 @@
         "eamodio.gitlens",
         "EditorConfig.EditorConfig",
         "streetsidesoftware.code-spell-checker",
-        "esbenp.prettier-vscode"
+        "esbenp.prettier-vscode",
+        "ms-python.python",
+        "ms-pylance.vscode-pylance"
       ],
 
       "settings": {
@@ -70,6 +71,16 @@
         "[typescript]": {
           "editor.defaultFormatter": "esbenp.prettier-vscode",
           "editor.formatOnSave": true
+        },
+        // Neovim configuration
+        "neovim.enableNeovim": true,
+        "neovim.enableNvimConfigFile": true,
+        "neovim.experimental.preferLuaConfig": true,
+        "editor.defaultFormatter": "shd101wyy.vscode-stylelint",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll": true,
+          "source.organizeImports": true
         }
       }
     }
