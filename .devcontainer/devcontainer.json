@@ -1,18 +1,19 @@
 {
-  "name": "DevContainer Base template",
+  "name": "DevContainer Base template - Improved",
 
   "build": {
     "dockerfile": "./Dockerfile",
-    "context": "."
+    "context": ".",
+    "dockerComposeFile": "docker-compose.yml"
   },
 
   "forwardPorts": [
-    // typical ports
-    3000, 8080, 5000
+    3000,
+    8080,
+    5000
   ],
 
   "features": {
-    // Install common utilities
     "ghcr.io/devcontainers/features/common-utils:latest": {
       "installZsh": true,
       "installOhMyZsh": true,
@@ -20,17 +21,21 @@
       "username": "vscode",
       "uid": "1000",
       "gid": "1000"
+    },
+    "ghcr.io/devcontainers/features/git:1": {
+      "version": "latest",
+      "ppa": true
     }
   },
 
   "overrideFeatureInstallOrder": [
-    "ghcr.io/devcontainers/features/common-utils"
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/git"
   ],
 
   "customizations": {
     "vscode": {
       "extensions": [
-        // General extensions
         "GitHub.copilot",
         "GitHub.copilot-labs",
         "GitHub.copilot-chat",
@@ -60,6 +65,7 @@
         "python.defaultInterpreterPath": "/usr/local/bin/python",
         "python.linting.enabled": true,
         "python.linting.pylintEnabled": true,
+        "python.linting.flake8Enabled": true,
         "python.formatting.provider": "black",
         "[python]": {
           "editor.formatOnSave": true
@@ -72,7 +78,6 @@
           "editor.defaultFormatter": "esbenp.prettier-vscode",
           "editor.formatOnSave": true
         },
-        // Neovim configuration
         "neovim.enableNeovim": true,
         "neovim.enableNvimConfigFile": true,
         "neovim.experimental.preferLuaConfig": true,
@@ -81,12 +86,23 @@
         "editor.codeActionsOnSave": {
           "source.fixAll": true,
           "source.organizeImports": true
-        }
+        },
+        "files.autoSave": "afterDelay",
+        "files.autoSaveDelay": 1000,
+        "workbench.iconTheme": "Default",
+        "workbench.colorTheme": "Default Dark+"
+      },
+      "settings.json": {
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": [
+          "tests"
+        ],
+        "python.testing.unittestEnabled": false
       }
     }
   },
 
-  "onCreateCommand": "/usr/bin/zsh ./.devcontainer/on-create.sh > ~/on-create.log",
-  "postCreateCommand": "/usr/bin/zsh ./.devcontainer/post-create.sh > ~/post-create.log",
+  "onCreateCommand": "/usr/bin/zsh ./.devcontainer/on-create.sh > ~/on-create.log 2>&1",
+  "postCreateCommand": "/usr/bin/zsh ./.devcontainer/post-create.sh > ~/post-create.log 2>&1",
   "remoteUser": "vscode"
 }
